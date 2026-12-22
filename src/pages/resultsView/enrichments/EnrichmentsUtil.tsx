@@ -1430,7 +1430,10 @@ export function getEnrichmentBarPlotData(
                         acc[groupName] = {};
                     }
                     const displayedGeneName =
-                        gene + (datum.qValue && datum.qValue < 0.05 ? '*' : '');
+                        gene +
+                        (datum.qValue !== undefined && datum.qValue < 0.05
+                            ? '*'
+                            : '');
                     acc[groupName][displayedGeneName] = group.alteredPercentage;
                     usedGenes[displayedGeneName] = true;
                 });

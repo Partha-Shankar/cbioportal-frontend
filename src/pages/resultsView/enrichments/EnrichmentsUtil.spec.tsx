@@ -928,6 +928,24 @@ describe('EnrichmentsUtil', () => {
                 },
             ]);
         });
+
+        it('marks genes with a q-value below 0.05, including 0', () => {
+            const [egfr, fbxw4, cand2] = exampleAlterationEnrichmentRowData;
+            const data = {
+                EGFR: { ...egfr, qValue: 0 },
+                FBXW4: { ...fbxw4, qValue: 0.01 },
+                CAND2: { ...cand2, qValue: undefined },
+            };
+            const barPlotData = getEnrichmentBarPlotData(data, [
+                'EGFR',
+                'FBXW4',
+                'CAND2',
+            ]);
+            assert.sameMembers(
+                barPlotData[0].counts.map(count => count.majorCategory),
+                ['EGFR*', 'FBXW4*', 'CAND2']
+            );
+        });
     });
 
     describe('#getGeneListOptions()', () => {
