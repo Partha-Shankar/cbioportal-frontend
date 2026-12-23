@@ -11,8 +11,10 @@ import {
     VictoryLine,
 } from 'victory';
 import { Popover } from 'react-bootstrap';
-import { formatLogOddsRatio } from '../../../shared/lib/FormatUtils';
-import { toConditionalPrecision } from '../../../shared/lib/NumberUtils';
+import {
+    formatLogOddsRatio,
+    toConditionalPrecisionWithMinimum,
+} from '../../../shared/lib/FormatUtils';
 import SelectionComponent from './SelectionComponent';
 import HoverablePoint from './HoverablePoint';
 import {
@@ -211,17 +213,19 @@ export default class MiniFrequencyScatterChart extends React.Component<
                     Alteration Frequency in {this.props.yGroupName}:{' '}
                     {this.tooltipModel.datum.y.toFixed()}%<br />
                     p-Value:{' '}
-                    {toConditionalPrecision(
+                    {toConditionalPrecisionWithMinimum(
                         this.tooltipModel.datum.pValue,
                         3,
-                        0.01
+                        0.01,
+                        -10
                     )}
                     <br />
                     q-Value:{' '}
-                    {toConditionalPrecision(
+                    {toConditionalPrecisionWithMinimum(
                         this.tooltipModel.datum.qValue,
                         3,
-                        0.01
+                        0.01,
+                        -10
                     )}
                 </Popover>
             );

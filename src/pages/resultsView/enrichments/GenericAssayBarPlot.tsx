@@ -14,9 +14,9 @@ import {
     getEnrichmentBarPlotData,
     getGaBinarydataListOptions,
     GaBinaryOptionLabel,
+    formatTooltipSignificanceValue,
 } from './EnrichmentsUtil';
 import styles from './frequencyPlotStyles.module.scss';
-import { toConditionalPrecision } from 'shared/lib/NumberUtils';
 import { FormControl } from 'react-bootstrap';
 import { GenericAssayBinaryEnrichmentsTableDataStore } from './GenericAssayBinaryEnrichmentsTableDataStore';
 import { GenericAssayBinaryEnrichmentRow } from 'shared/model/EnrichmentRow';
@@ -149,14 +149,10 @@ export default class GenericAssayBarPlot extends React.Component<
                     <tbody>{groupRows}</tbody>
                 </table>
                 <strong>p-Value</strong>:{' '}
-                {entityData.pValue
-                    ? toConditionalPrecision(entityData.pValue, 3, 0.01)
-                    : '-'}
+                {formatTooltipSignificanceValue(entityData.pValue)}
                 <br />
                 <strong>q-Value</strong>:{' '}
-                {entityData.qValue
-                    ? toConditionalPrecision(entityData.qValue, 3, 0.01)
-                    : '-'}
+                {formatTooltipSignificanceValue(entityData.qValue)}
             </div>
         );
     }

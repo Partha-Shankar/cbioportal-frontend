@@ -14,6 +14,7 @@ import {
     getGeneListOptions,
     pickGenericAssayEnrichmentProfiles,
     ContinousDataPvalueTooltip,
+    formatTooltipSignificanceValue,
 } from './EnrichmentsUtil';
 import expect from 'expect';
 import expectJSX from 'expect-jsx';
@@ -21,6 +22,7 @@ import _ from 'lodash';
 import { MolecularProfile } from 'cbioportal-ts-api-client';
 import { render } from '@testing-library/react';
 import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 
 expect.extend(expectJSX);
 
@@ -1084,6 +1086,28 @@ describe('EnrichmentsUtil', () => {
                 component.container.textContent,
                 'Derived from one-way ANOVA'
             );
+        });
+    });
+
+    describe('#formatTooltipSignificanceValue()', () => {
+        const toMarkup = (value?: number) =>
+            renderToStaticMarkup(<>{formatTooltipSignificanceValue(value)}</>);
+
+        it('shows a dash only when there is no value', () => {
+            assert.equal(toMarkup(undefined), '-');
+        });
+
+        it('shows 0 and values below 1e-10 as < 10^-10', () => {
+            const belowMinimum = '<span>&lt; 10<sup>-10</sup></span>';
+            assert.equal(toMarkup(0), belowMinimum);
+            assert.equal(toMarkup(1e-12), belowMinimum);
+        });
+
+        it('shows other values with conditional precision', () => {
+            assert.equal(toMarkup(1e-10), '1.00e-10');
+            assert.equal(toMarkup(0.0004), '4.000e-4');
+            assert.equal(toMarkup(0.03), '0.0300');
+            assert.equal(toMarkup(1), '1.00');
         });
     });
 });

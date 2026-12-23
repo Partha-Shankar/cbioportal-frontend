@@ -14,7 +14,11 @@ import {
     GenericAssayBinaryEnrichmentRow,
     GenericAssayCategoricalEnrichmentRow,
 } from 'shared/model/EnrichmentRow';
-import { formatLogOddsRatio, roundLogRatio } from 'shared/lib/FormatUtils';
+import {
+    formatLogOddsRatio,
+    roundLogRatio,
+    toConditionalPrecisionWithMinimum,
+} from 'shared/lib/FormatUtils';
 import _ from 'lodash';
 import { AlterationTypeConstants, DataTypeConstants } from 'shared/constants';
 import { filterAndSortProfiles } from '../coExpression/CoExpressionTabUtils';
@@ -716,6 +720,13 @@ export function getAlterationsTooltipContent(alterations: any[]): string {
     });
 
     return result;
+}
+
+// p- and q-values in the bar plot tooltips, formatted like the table columns
+export function formatTooltipSignificanceValue(value?: number) {
+    return value !== undefined
+        ? toConditionalPrecisionWithMinimum(value, 3, 0.01, -10)
+        : '-';
 }
 
 export function pickMutationEnrichmentProfiles(profiles: MolecularProfile[]) {

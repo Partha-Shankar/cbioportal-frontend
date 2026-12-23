@@ -20,10 +20,10 @@ import {
     getGeneListOptions,
     CNA_TO_ALTERATION,
     GeneOptionLabel,
+    formatTooltipSignificanceValue,
 } from './EnrichmentsUtil';
 import styles from './frequencyPlotStyles.module.scss';
 import { AlterationEnrichmentRow } from 'shared/model/AlterationEnrichmentRow';
-import { toConditionalPrecision } from 'shared/lib/NumberUtils';
 import { FormControl } from 'react-bootstrap';
 import { GeneReplacement } from 'shared/components/query/QueryStore';
 import { EnrichmentsTableDataStore } from './EnrichmentsTableDataStore';
@@ -187,14 +187,10 @@ export default class GeneBarPlot extends React.Component<
                     <tbody>{groupRows}</tbody>
                 </table>
                 <strong>p-Value</strong>:{' '}
-                {geneData.pValue
-                    ? toConditionalPrecision(geneData.pValue, 3, 0.01)
-                    : '-'}
+                {formatTooltipSignificanceValue(geneData.pValue)}
                 <br />
                 <strong>q-Value</strong>:{' '}
-                {geneData.qValue
-                    ? toConditionalPrecision(geneData.qValue, 3, 0.01)
-                    : '-'}
+                {formatTooltipSignificanceValue(geneData.qValue)}
             </div>
         );
     }
